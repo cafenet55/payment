@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d6b4c">
   <title>ثبت اطلاعات و پرداخت | پیام‌گیر طلوع</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+<style>
     :root{--green:#08764f;--green2:#0b9664;--ink:#17352b;--muted:#71847c;--line:#e1eee7;--bg:#f4faf6}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf7ef 0,#f7fbf8 360px,#f7fbf8 100%);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8}
     .wrap{width:min(760px,calc(100% - 28px));margin:34px auto 60px}.hero{text-align:center;margin-bottom:26px;padding-top:4px}.mark{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#0b9664,#07583d);color:white;display:grid;place-items:center;font-size:27px;margin:0 auto 12px;box-shadow:0 10px 24px #08764f30}
@@ -23,7 +20,7 @@
     input[type=text],input[type=tel],textarea{width:100%;border:1px solid #dce9e1;border-radius:12px;padding:12px 13px;font:14px Vazirmatn;color:var(--ink);background:#fcfefc;outline:none;transition:.2s}
     input:focus,textarea:focus{border-color:#45a77c;box-shadow:0 0 0 3px #0b966414}textarea{min-height:110px;resize:vertical}
     .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;font-size:13px;cursor:pointer;background:#fbfefc}.check input{accent-color:var(--green);width:17px;height:17px}
-    .messenger-icon{width:27px;height:27px;object-fit:contain;display:inline-block;flex:0 0 27px;border-radius:6px}
+    .messenger-icon{width:27px;height:27px;object-fit:contain;display:inline-block;flex:0 0 27px;border-radius:6px;vertical-align:middle}
     .file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
     .file-label{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;background:#e8f5ed;color:#086044;font-size:14px;font-weight:700;cursor:pointer}
     .file-name{display:block;margin-top:8px;font-size:13px;color:#49675a}
@@ -45,8 +42,8 @@
     <header class="hero">
       <div class="mark">✦</div>
       <h1>ثبت اطلاعات و پرداخت</h1>
-      <p>برای تکمیل فرایند، رسید و اطلاعات خود را در فرم زیر ارسال کنید.</p>
-      <div class="fee-title">هزینه ثبت نام خودرو 200 هزارتومان</div>
+      <p>پس از واریز، فرم زیر را پر کنید و حتماً دکمه «ارسال فرم و اطلاعات» را انتخاب کنید.</p>
+      <div class="fee-title">هزینه ثبت‌نام خودرو: ۲۰۰ هزار تومان</div>
     </header>
 
     <section class="card">
@@ -81,13 +78,13 @@
           <div class="field full">
             <div class="legend">از کدام پیام‌رسان‌ها استفاده می‌کنید؟ <span style="color:#91a198;font-weight:400">(امکان انتخاب چند مورد)</span></div>
             <div class="checks">
-              <label class="check"><input type="checkbox" name="messengers" value="تلگرام"><img class="messenger-icon" src="https://cafenet55.github.io/images/Telegram_Logo.png" alt="تلگرام"> تلگرام</label>
-              <label class="check"><input type="checkbox" name="messengers" value="ایتا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا"> ایتا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="روبیکا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Rubika_Logo.png" alt="روبیکا"> روبیکا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="سروش پلاس"><img class="messenger-icon" src="https://cafenet55.github.io/images/Soroush_Logo.png" alt="سروش پلاس"> سروش پلاس</label>
-              <label class="check"><input type="checkbox" name="messengers" value="بله"><img class="messenger-icon" src="https://cafenet55.github.io/images/Bale_Logo.png" alt="بله"> بله</label>
-              <label class="check"><input type="checkbox" name="messengers" value="شاد"><img class="messenger-icon" src="https://cafenet55.github.io/images/Shad_Logo.png" alt="شاد"> شاد</label>
-              <label class="check"><input type="checkbox" name="messengers" value="واتساپ"><img class="messenger-icon" src="https://cafenet55.github.io/images/WhatsApp_Logo.png" alt="واتساپ"> واتساپ</label>
+              <label class="check"><input type="checkbox" name="messengers" value="تلگرام"><img class="messenger-icon" src="https://cafenet55.github.io/images/Telegram_Logo.png" alt="تلگرام" loading="lazy" decoding="async"> تلگرام</label>
+              <label class="check"><input type="checkbox" name="messengers" value="ایتا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا" loading="lazy" decoding="async"> ایتا</label>
+              <label class="check"><input type="checkbox" name="messengers" value="روبیکا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Rubika_Logo.png" alt="روبیکا" loading="lazy" decoding="async"> روبیکا</label>
+              <label class="check"><input type="checkbox" name="messengers" value="سروش پلاس"><img class="messenger-icon" src="https://cafenet55.github.io/images/Soroush_Logo.png" alt="سروش پلاس" loading="lazy" decoding="async"> سروش پلاس</label>
+              <label class="check"><input type="checkbox" name="messengers" value="بله"><img class="messenger-icon" src="https://cafenet55.github.io/images/Bale_Logo.png" alt="بله" loading="lazy" decoding="async"> بله</label>
+              <label class="check"><input type="checkbox" name="messengers" value="شاد"><img class="messenger-icon" src="https://cafenet55.github.io/images/Shad_Logo.png" alt="شاد" loading="lazy" decoding="async"> شاد</label>
+              <label class="check"><input type="checkbox" name="messengers" value="واتساپ"><img class="messenger-icon" src="https://cafenet55.github.io/images/WhatsApp_Logo.png" alt="واتساپ" loading="lazy" decoding="async"> واتساپ</label>
             </div>
           </div>
           <div class="field full">
@@ -96,7 +93,7 @@
               <input class="file-input" id="receiptImage" name="receiptImage" type="file" accept="image/*">
               <label class="file-label" for="receiptImage">📁 انتخاب تصویر رسید</label>
               <span class="file-name" id="fileName">هنوز فایلی انتخاب نشده است</span>
-              <small>تمامی فرمت‌های تصویر مجاز هستند — حداکثر ۵ مگابایت</small>
+              <small>تصویر قبل از ارسال به‌صورت خودکار کم‌حجم می‌شود — حداکثر حجم فایل اولیه ۵ مگابایت</small>
             </div>
 <div class="receipt-help">اگر تصویر رسید را ندارید، از متن رسید استفاده کنید.</div>
             <label for="receiptText">متن رسید واریز</label>
@@ -161,25 +158,66 @@
 
     function compressImage(file) {
       return new Promise((resolve) => {
-        if (!file || !file.type.startsWith("image/") || typeof createImageBitmap !== "function") {
-          resolve(file); return;
+        if (!file || !file.type.startsWith("image/")) {
+          resolve(file);
+          return;
         }
-        createImageBitmap(file).then((bitmap) => {
-          const maxSide = 1600;
-          const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+
+        // فایل‌های کوچک را بدون پردازش اضافه ارسال کن.
+        if (file.size <= 250 * 1024) {
+          resolve(file);
+          return;
+        }
+
+        const maxSide = 1200;
+        const quality = 0.68;
+
+        const convert = (image, width, height, cleanup) => {
+          const scale = Math.min(1, maxSide / Math.max(width, height));
           const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-          canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+          canvas.width = Math.max(1, Math.round(width * scale));
+          canvas.height = Math.max(1, Math.round(height * scale));
+
           const ctx = canvas.getContext("2d", { alpha: false });
-          ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-          bitmap.close?.();
+          if (!ctx) {
+            cleanup?.();
+            resolve(file);
+            return;
+          }
+
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          cleanup?.();
+
           canvas.toBlob((blob) => {
-            if (!blob || blob.size >= file.size) { resolve(file); return; }
-            resolve(new File([blob], (file.name.replace(/\.[^.]+$/, "") || "receipt") + ".jpg", {
-              type: "image/jpeg", lastModified: Date.now()
-            }));
-          }, "image/jpeg", 0.78);
-        }).catch(() => resolve(file));
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+
+            const compressed = new File(
+              [blob],
+              (file.name.replace(/\.[^.]+$/, "") || "receipt") + ".jpg",
+              { type: "image/jpeg", lastModified: Date.now() }
+            );
+            resolve(compressed);
+          }, "image/jpeg", quality);
+        };
+
+        if (typeof createImageBitmap === "function") {
+          createImageBitmap(file)
+            .then(bitmap => convert(bitmap, bitmap.width, bitmap.height, () => bitmap.close?.()))
+            .catch(() => resolve(file));
+          return;
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => convert(image, image.naturalWidth, image.naturalHeight, () => URL.revokeObjectURL(objectUrl));
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(file);
+        };
+        image.src = objectUrl;
       });
     }
 
@@ -187,7 +225,7 @@
       return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", WORKER_URL, true);
-        xhr.timeout = 120000;
+        xhr.timeout = 180000;
         xhr.upload.onprogress = (event) => {
           if (event.lengthComputable) {
             const percent = Math.round((event.loaded / event.total) * 100);
@@ -242,7 +280,7 @@
       try {
         if (file) {
           statusBox.className = "status progress";
-          statusBox.textContent = "در حال کم‌حجم‌کردن تصویر برای ارسال سریع‌تر...";
+          statusBox.textContent = "در حال آماده‌سازی تصویر برای ارسال سریع‌تر...";
           file = await compressImage(file);
         }
         const data = new FormData(form);
