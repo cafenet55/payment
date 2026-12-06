@@ -11,17 +11,27 @@
   <style>
     :root{--green:#08764f;--green2:#0b9664;--ink:#17352b;--muted:#71847c;--line:#e1eee7;--bg:#f4faf6}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf7ef 0,#f7fbf8 360px,#f7fbf8 100%);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8}
-    .wrap{width:min(760px,calc(100% - 28px));margin:34px auto 60px}.hero{text-align:center;margin-bottom:22px}.mark{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#0b9664,#07583d);color:white;display:grid;place-items:center;font-size:27px;margin:0 auto 12px;box-shadow:0 10px 24px #08764f30}
+    .wrap{width:min(760px,calc(100% - 28px));margin:34px auto 60px}.hero{text-align:center;margin-bottom:26px;padding-top:4px}.mark{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#0b9664,#07583d);color:white;display:grid;place-items:center;font-size:27px;margin:0 auto 12px;box-shadow:0 10px 24px #08764f30}
     h1{font-size:clamp(23px,5vw,32px);margin:0 0 4px;font-weight:800}.hero p{margin:0;color:var(--muted);font-size:14px}
     .card{background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #174b3010;margin-bottom:18px}
     .cardnum{margin-top:14px;border:1px dashed #b6d9c6;border-radius:15px;padding:12px;background:#f7fcf8;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .cardnum b{font-size:clamp(17px,4vw,22px);direction:ltr;letter-spacing:1px}.btn{border:0;border-radius:12px;padding:10px 16px;font:600 14px Vazirmatn;cursor:pointer;background:var(--green);color:white}.btn.secondary{background:#e8f5ed;color:#086044}.section-title{font-size:18px;font-weight:800;margin:0 0 4px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
+    .cardnum b{font-size:clamp(17px,4vw,22px);direction:ltr;letter-spacing:1px}
+    .fee-title{font-size:clamp(19px,4.5vw,25px);font-weight:800;text-align:center;color:#07583d;background:linear-gradient(135deg,#e8f7ee,#f5fcf7);border:1px solid #ccebd8;border-radius:16px;padding:15px 12px;margin:0 auto 22px;max-width:560px;box-shadow:0 7px 18px #08764f12}
+    .card-owner{font-size:13px;color:#49675a;margin-top:5px;font-weight:600}
+    .btn{border:0;border-radius:12px;padding:10px 16px;font:600 14px Vazirmatn;cursor:pointer;background:var(--green);color:white}.btn.secondary{background:#e8f5ed;color:#086044}.section-title{font-size:18px;font-weight:800;margin:0 0 4px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label,.legend{font-size:14px;font-weight:600}.required{color:#d34d4d}
     input[type=text],input[type=tel],textarea{width:100%;border:1px solid #dce9e1;border-radius:12px;padding:12px 13px;font:14px Vazirmatn;color:var(--ink);background:#fcfefc;outline:none;transition:.2s}
     input:focus,textarea:focus{border-color:#45a77c;box-shadow:0 0 0 3px #0b966414}textarea{min-height:110px;resize:vertical}
     .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;font-size:13px;cursor:pointer;background:#fbfefc}.check input{accent-color:var(--green);width:17px;height:17px}
+    .messenger-icon{width:27px;height:27px;object-fit:contain;display:inline-block;flex:0 0 27px;border-radius:6px}
+    .file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+    .file-label{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;background:#e8f5ed;color:#086044;font-size:14px;font-weight:700;cursor:pointer}
+    .file-name{display:block;margin-top:8px;font-size:13px;color:#49675a}
+    .receipt-help{background:#fff8e9;border:1px solid #f1d28d;border-right:5px solid #e4a323;color:#684b10;border-radius:12px;padding:12px 14px;margin:10px 0 12px;font-size:14px;font-weight:700}
+    .success-mark{font-size:24px;font-weight:800;margin-left:6px;color:#12834c}
+    .home-btn{display:none;width:100%;text-align:center;text-decoration:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:#e8f5ed;color:#086044;font-weight:800}
+    .home-btn.show{display:block}
     .upload{border:1px dashed #a9cdb8;border-radius:14px;padding:18px;text-align:center;background:#f8fcf9}.upload input{max-width:100%;font:13px Vazirmatn}.upload small{display:block;color:var(--muted);margin-top:6px}
-    .or{text-align:center;color:#8a9b92;font-size:12px;margin:7px 0}
     .notice{background:#f0f8f3;border:1px solid #dceee2;padding:14px 16px;border-radius:14px;font-size:13px;color:#49675a}
     .submit{width:100%;padding:14px;font-size:16px;margin-top:18px}.submit:disabled{opacity:.6;cursor:wait}
     .status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:14px}.status.ok{display:block;background:#e8f7ed;color:#12643f}.status.err{display:block;background:#fff0ef;color:#a33028}
@@ -36,15 +46,17 @@
       <div class="mark">✦</div>
       <h1>ثبت اطلاعات و پرداخت</h1>
       <p>برای تکمیل فرایند، رسید و اطلاعات خود را در فرم زیر ارسال کنید.</p>
+      <div class="fee-title">هزینه ثبت نام خودرو 200 هزارتومان</div>
     </header>
 
     <section class="card">
-        <div class="cardnum">
+      <div class="cardnum">
         <div>
           <div style="font-size:12px;color:#71847c">شماره کارت</div>
           <b id="cardNumber">5041-7212-2806-9770</b>
+          <div class="card-owner">به نام سید محمدرضا طلوع مقدم سبزوار</div>
         </div>
-        <button class="btn secondary" type="button" id="copyCard">کپی شماره کارت</button>
+        <button class="btn secondary" type="button" id="copyCard"><span aria-hidden="true">📋</span> کپی شماره کارت</button>
       </div>
       <div class="notice" style="margin-top:14px">پس از تکمیل و ارسال فرم، اطلاعات شما بررسی می‌شود و برای هماهنگی با شما تماس می‌گیریم.</div>
     </section>
@@ -54,47 +66,46 @@
       <p class="hint">لطفاً اطلاعات را با دقت وارد کنید. موارد ستاره‌دار الزامی هستند.</p>
       <form id="requestForm">
         <div class="grid">
-          <div class="field">
-            <label for="firstName">نام <span class="required">*</span></label>
-            <input id="firstName" name="firstName" type="text" autocomplete="given-name" required maxlength="60" placeholder="نام">
-          </div>
-          <div class="field">
-            <label for="lastName">نام خانوادگی <span class="required">*</span></label>
-            <input id="lastName" name="lastName" type="text" autocomplete="family-name" required maxlength="80" placeholder="نام خانوادگی">
+          <div class="field full">
+            <label for="fullName">نام و نام خانوادگی <span class="required">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="140" placeholder="نام و نام خانوادگی">
           </div>
           <div class="field">
             <label for="mobile">شماره موبایل <span class="required">*</span></label>
             <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xxxxxxxxx" maxlength="15">
           </div>
           <div class="field">
-            <label for="alternate">شماره دیگر</label>
+            <label for="alternate">شماره موبایل دیگر و یا تلفن ثابت اگر دارید</label>
             <input id="alternate" name="alternate" type="tel" inputmode="tel" placeholder="اختیاری" maxlength="20">
           </div>
           <div class="field full">
             <div class="legend">از کدام پیام‌رسان‌ها استفاده می‌کنید؟ <span style="color:#91a198;font-weight:400">(امکان انتخاب چند مورد)</span></div>
             <div class="checks">
-              <label class="check"><input type="checkbox" name="messengers" value="تلگرام"> تلگرام</label>
-              <label class="check"><input type="checkbox" name="messengers" value="ایتا"> ایتا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="روبیکا"> روبیکا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="سروش پلاس"> سروش پلاس</label>
-              <label class="check"><input type="checkbox" name="messengers" value="بله"> بله</label>
-              <label class="check"><input type="checkbox" name="messengers" value="شاد"> شاد</label>
-              <label class="check"><input type="checkbox" name="messengers" value="واتساپ"> واتساپ</label>
+              <label class="check"><input type="checkbox" name="messengers" value="تلگرام"><img class="messenger-icon" src="https://cafenet55.github.io/images/Telegram_Logo.png" alt="تلگرام"> تلگرام</label>
+              <label class="check"><input type="checkbox" name="messengers" value="ایتا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا"> ایتا</label>
+              <label class="check"><input type="checkbox" name="messengers" value="روبیکا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Rubika_Logo.png" alt="روبیکا"> روبیکا</label>
+              <label class="check"><input type="checkbox" name="messengers" value="سروش پلاس"><img class="messenger-icon" src="https://cafenet55.github.io/images/Soroush_Logo.png" alt="سروش پلاس"> سروش پلاس</label>
+              <label class="check"><input type="checkbox" name="messengers" value="بله"><img class="messenger-icon" src="https://cafenet55.github.io/images/Bale_Logo.png" alt="بله"> بله</label>
+              <label class="check"><input type="checkbox" name="messengers" value="شاد"><img class="messenger-icon" src="https://cafenet55.github.io/images/Shad_Logo.png" alt="شاد"> شاد</label>
+              <label class="check"><input type="checkbox" name="messengers" value="واتساپ"><img class="messenger-icon" src="https://cafenet55.github.io/images/WhatsApp_Logo.png" alt="واتساپ"> واتساپ</label>
             </div>
           </div>
           <div class="field full">
             <label for="receiptImage">تصویر رسید واریز</label>
             <div class="upload">
-              <input id="receiptImage" name="receiptImage" type="file" accept="image/jpeg,image/png,image/webp">
-              <small>فرمت‌های مجاز: JPG، PNG و WEBP — حداکثر ۵ مگابایت</small>
+              <input class="file-input" id="receiptImage" name="receiptImage" type="file" accept="image/*">
+              <label class="file-label" for="receiptImage">📁 انتخاب تصویر رسید</label>
+              <span class="file-name" id="fileName">هنوز فایلی انتخاب نشده است</span>
+              <small>تمامی فرمت‌های تصویر مجاز هستند — حداکثر ۵ مگابایت</small>
             </div>
-            <div class="or">یا</div>
+<div class="receipt-help">اگر تصویر رسید را ندارید، از متن رسید استفاده کنید.</div>
             <label for="receiptText">متن رسید واریز</label>
             <textarea id="receiptText" name="receiptText" maxlength="2000" placeholder="اگر تصویر رسید ندارید، متن یا شناسه پیگیری واریز را اینجا بنویسید..."></textarea>
           </div>
         </div>
         <button class="btn submit" id="submitBtn" type="submit">ارسال فرم و اطلاعات</button>
         <div id="status" class="status" role="status" aria-live="polite"></div>
+        <a id="homeBtn" class="home-btn" href="https://cafenet55.github.io/">↩ بازگشت به صفحه اصلی سایت</a>
       </form>
     </section>
 
@@ -119,6 +130,11 @@
     const statusBox = document.getElementById("status");
     const submitBtn = document.getElementById("submitBtn");
 
+    document.getElementById("receiptImage").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      document.getElementById("fileName").textContent = file ? file.name : "هنوز فایلی انتخاب نشده است";
+    });
+
     document.getElementById("copyCard").addEventListener("click", async () => {
       const number = "5041721228069770";
       const btn = document.getElementById("copyCard");
@@ -132,6 +148,15 @@
       }
       setTimeout(() => btn.textContent = "کپی شماره کارت", 1800);
     });
+
+    function toIranInternationalPhone(value) {
+      const digits = String(value || "").replace(/[^0-9+]/g, "");
+      if (digits.startsWith("+98")) return digits;
+      if (digits.startsWith("0098")) return "+98" + digits.slice(4);
+      if (digits.startsWith("98")) return "+98" + digits.slice(2);
+      if (digits.startsWith("0")) return "+98" + digits.slice(1);
+      return digits;
+    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -148,9 +173,9 @@
         statusBox.textContent = "لطفاً تصویر رسید را بارگذاری کنید یا متن رسید را بنویسید.";
         return;
       }
-      if (file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5*1024*1024)) {
+      if (file && (!file.type.startsWith("image/") || file.size > 5*1024*1024)) {
         statusBox.className = "status err";
-        statusBox.textContent = "تصویر باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.";
+        statusBox.textContent = "لطفاً یک فایل تصویری با حجم حداکثر ۵ مگابایت انتخاب کنید.";
         return;
       }
       const mobile = document.getElementById("mobile").value.trim();
@@ -160,14 +185,19 @@
         return;
       }
       const data = new FormData(form);
+      data.set("mobile", toIranInternationalPhone(mobile));
+      const alternateInput = document.getElementById("alternate").value.trim();
+      if (alternateInput) data.set("alternate", toIranInternationalPhone(alternateInput));
       submitBtn.disabled = true; submitBtn.textContent = "در حال ارسال...";
       try {
         const response = await fetch(WORKER_URL, { method: "POST", body: data });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.ok) throw new Error(result.error || "ارسال انجام نشد. دوباره تلاش کنید.");
         statusBox.className = "status ok";
-        statusBox.textContent = "اطلاعات شما با موفقیت ارسال شد. از همراهی شما سپاسگزاریم.";
+        statusBox.innerHTML = '<span class="success-mark" aria-hidden="true">✓</span> اطلاعات شما با موفقیت ارسال شد. از همراهی شما سپاسگزاریم.';
+        document.getElementById("homeBtn").classList.add("show");
         form.reset();
+        document.getElementById("fileName").textContent = "هنوز فایلی انتخاب نشده است";
       } catch (error) {
         statusBox.className = "status err";
         statusBox.textContent = error.message || "خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.";
