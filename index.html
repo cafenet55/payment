@@ -29,12 +29,12 @@
     .file-name{display:block;margin-top:8px;font-size:13px;color:#49675a}
     .receipt-help{background:#fff8e9;border:1px solid #f1d28d;border-right:5px solid #e4a323;color:#684b10;border-radius:12px;padding:12px 14px;margin:10px 0 12px;font-size:14px;font-weight:700}
     .success-mark{font-size:24px;font-weight:800;margin-left:6px;color:#12834c}
-    .home-btn{display:none;width:100%;text-align:center;text-decoration:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:#e8f5ed;color:#086044;font-weight:800}
-    .home-btn.show{display:block}
+    .home-btn{display:block;width:100%;text-align:center;text-decoration:none;margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#e8f5ed;color:#086044;font-weight:800;border:1px solid #ccebd8}
+    .contact{box-shadow:0 10px 35px #174b3020}
     .upload{border:1px dashed #a9cdb8;border-radius:14px;padding:18px;text-align:center;background:#f8fcf9}.upload input{max-width:100%;font:13px Vazirmatn}.upload small{display:block;color:var(--muted);margin-top:6px}
     .notice{background:#f0f8f3;border:1px solid #dceee2;padding:14px 16px;border-radius:14px;font-size:13px;color:#49675a}
     .submit{width:100%;padding:14px;font-size:16px;margin-top:18px}.submit:disabled{opacity:.6;cursor:wait}
-    .status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:14px}.status.ok{display:block;background:#e8f7ed;color:#12643f}.status.err{display:block;background:#fff0ef;color:#a33028}
+    .status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:14px}.status.progress{display:block;background:#eef6ff;color:#24527a}.status.ok{display:block;background:#e8f7ed;color:#12643f}.status.err{display:block;background:#fff0ef;color:#a33028}
     .contact h2{font-size:18px;margin:0 0 8px}.contact p{margin:0 0 14px;color:#64786e;font-size:13px}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.link{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;background:#fcfefc}.link span{font-size:20px}.phone{margin-top:13px;text-align:center;color:#527164;font-size:13px}.phone a{color:var(--green);font-weight:700;text-decoration:none;direction:ltr;display:inline-block}
     footer{text-align:center;color:#91a198;font-size:12px;margin-top:20px}
     @media(max-width:560px){.grid{grid-template-columns:1fr}.checks{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}.card{border-radius:19px}}
@@ -105,11 +105,10 @@
         </div>
         <button class="btn submit" id="submitBtn" type="submit">ارسال فرم و اطلاعات</button>
         <div id="status" class="status" role="status" aria-live="polite"></div>
-        <a id="homeBtn" class="home-btn" href="https://cafenet55.github.io/">↩ بازگشت به صفحه اصلی سایت</a>
       </form>
     </section>
 
-    <section class="card contact">
+        <section class="card contact">
       <h2>ارتباط با ما</h2>
       <p>پس از اینکه فرم را پر کردید، ما با شما تماس می‌گیریم. با این حال از طریق موارد زیر نیز پاسخگوی شما هستیم.</p>
       <p><strong>ارتباط با ما فقط از طریق تلگرام و ایتا</strong></p>
@@ -120,6 +119,8 @@
       </div>
       <div class="phone">☎️ <a href="tel:09394451455">09394451455</a>　 |　 🆔 @PayamGir55</div>
     </section>
+
+    <a id="homeBtn" class="home-btn" href="https://cafenet55.github.io/">↩ بازگشت به صفحه اصلی سایت</a>
     <footer>تمامی اطلاعات ارسالی صرفاً برای پیگیری درخواست شما استفاده می‌شود.</footer>
   </main>
 
@@ -158,51 +159,111 @@
       return digits;
     }
 
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.type.startsWith("image/") || typeof createImageBitmap !== "function") {
+          resolve(file); return;
+        }
+        createImageBitmap(file).then((bitmap) => {
+          const maxSide = 1600;
+          const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+          canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+          const ctx = canvas.getContext("2d", { alpha: false });
+          ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          bitmap.close?.();
+          canvas.toBlob((blob) => {
+            if (!blob || blob.size >= file.size) { resolve(file); return; }
+            resolve(new File([blob], (file.name.replace(/\.[^.]+$/, "") || "receipt") + ".jpg", {
+              type: "image/jpeg", lastModified: Date.now()
+            }));
+          }, "image/jpeg", 0.78);
+        }).catch(() => resolve(file));
+      });
+    }
+
+    function sendFormWithProgress(data) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", WORKER_URL, true);
+        xhr.timeout = 120000;
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            const percent = Math.round((event.loaded / event.total) * 100);
+            statusBox.className = "status progress";
+            statusBox.textContent = `در حال ارسال اطلاعات و تصویر رسید... ${percent}٪`;
+          } else {
+            statusBox.className = "status progress";
+            statusBox.textContent = "در حال ارسال اطلاعات و تصویر رسید...";
+          }
+        };
+        xhr.onload = () => {
+          let result = {};
+          try { result = JSON.parse(xhr.responseText || "{}"); } catch {}
+          if (xhr.status >= 200 && xhr.status < 300 && result.ok) resolve(result);
+          else reject(new Error(result.error || "ارسال انجام نشد. لطفاً دوباره تلاش کنید."));
+        };
+        xhr.onerror = () => reject(new Error("ارتباط اینترنت قطع شد یا سرور پاسخ نداد. دوباره تلاش کنید."));
+        xhr.ontimeout = () => reject(new Error("ارسال بیش از حد طول کشید. لطفاً اینترنت را بررسی و دوباره تلاش کنید."));
+        xhr.onabort = () => reject(new Error("ارسال لغو شد."));
+        xhr.send(data);
+      });
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       statusBox.className = "status"; statusBox.textContent = "";
       if (WORKER_URL.includes("YOUR-WORKER")) {
         statusBox.className = "status err";
-        statusBox.textContent = "اتصال سرور هنوز تنظیم نشده است. ابتدا مراحل راه‌اندازی Worker را در فایل راهنما انجام دهید.";
+        statusBox.textContent = "اتصال سرور هنوز تنظیم نشده است.";
         return;
       }
-      const file = document.getElementById("receiptImage").files[0];
+      let file = document.getElementById("receiptImage").files[0];
       const receiptText = document.getElementById("receiptText").value.trim();
       if (!file && !receiptText) {
         statusBox.className = "status err";
         statusBox.textContent = "لطفاً تصویر رسید را بارگذاری کنید یا متن رسید را بنویسید.";
         return;
       }
-      if (file && (!file.type.startsWith("image/") || file.size > 5*1024*1024)) {
+      if (file && (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024)) {
         statusBox.className = "status err";
         statusBox.textContent = "لطفاً یک فایل تصویری با حجم حداکثر ۵ مگابایت انتخاب کنید.";
         return;
       }
       const mobile = document.getElementById("mobile").value.trim();
-      if (!/^(09\d{9}|\+989\d{9}|00989\d{9})$/.test(mobile.replaceAll(" ",""))) {
+      if (!/^(09\d{9}|\+989\d{9}|00989\d{9})$/.test(mobile.replaceAll(" ", ""))) {
         statusBox.className = "status err";
         statusBox.textContent = "شماره موبایل را به‌صورت معتبر وارد کنید.";
         return;
       }
-      const data = new FormData(form);
-      data.set("mobile", toIranInternationalPhone(mobile));
-      const alternateInput = document.getElementById("alternate").value.trim();
-      if (alternateInput) data.set("alternate", toIranInternationalPhone(alternateInput));
-      submitBtn.disabled = true; submitBtn.textContent = "در حال ارسال...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "در حال آماده‌سازی...";
       try {
-        const response = await fetch(WORKER_URL, { method: "POST", body: data });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || !result.ok) throw new Error(result.error || "ارسال انجام نشد. دوباره تلاش کنید.");
+        if (file) {
+          statusBox.className = "status progress";
+          statusBox.textContent = "در حال کم‌حجم‌کردن تصویر برای ارسال سریع‌تر...";
+          file = await compressImage(file);
+        }
+        const data = new FormData(form);
+        data.set("mobile", toIranInternationalPhone(mobile));
+        const alternateInput = document.getElementById("alternate").value.trim();
+        if (alternateInput) data.set("alternate", toIranInternationalPhone(alternateInput));
+        if (file) data.set("receiptImage", file, file.name);
+        submitBtn.textContent = "در حال ارسال...";
+        statusBox.className = "status progress";
+        statusBox.textContent = "در حال اتصال به سرور...";
+        await sendFormWithProgress(data);
         statusBox.className = "status ok";
         statusBox.innerHTML = '<span class="success-mark" aria-hidden="true">✓</span> اطلاعات شما با موفقیت ارسال شد. از همراهی شما سپاسگزاریم.';
-        document.getElementById("homeBtn").classList.add("show");
         form.reset();
         document.getElementById("fileName").textContent = "هنوز فایلی انتخاب نشده است";
       } catch (error) {
         statusBox.className = "status err";
         statusBox.textContent = error.message || "خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.";
       } finally {
-        submitBtn.disabled = false; submitBtn.textContent = "ارسال فرم و اطلاعات";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ارسال فرم و اطلاعات";
       }
     });
   </script>
