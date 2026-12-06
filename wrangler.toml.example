@@ -1,0 +1,7 @@
+name = "payamgir-payment-form"
+main = "worker.js"
+compatibility_date = "2026-12-06"
+
+[vars]
+# مقدار را با آدرس دقیق GitHub Pages خود جایگزین کنید
+SITE_ORIGIN = "https://USERNAME.github.io"
