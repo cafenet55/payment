@@ -3,222 +3,337 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d6b4c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>ثبت اطلاعات و پرداخت | پیام‌گیر طلوع</title>
-<style>
-    :root{--green:#08764f;--green2:#0b9664;--ink:#17352b;--muted:#71847c;--line:#e1eee7;--bg:#f4faf6}
-    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf7ef 0,#f7fbf8 360px,#f7fbf8 100%);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8}
-    .wrap{width:min(760px,calc(100% - 28px));margin:34px auto 60px}.hero{text-align:center;margin-bottom:26px;padding-top:4px}.mark{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#0b9664,#07583d);color:white;display:grid;place-items:center;font-size:27px;margin:0 auto 12px;box-shadow:0 10px 24px #08764f30}
-    h1{font-size:clamp(23px,5vw,32px);margin:0 0 4px;font-weight:800}.hero p{margin:0 auto;color:#557367;font-size:14px;max-width:560px}
-    .card{background:#fff;border:1px solid #dceee3;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 34px #174b3012;margin-bottom:18px}
-    .cardnum{margin-top:14px;border:1px solid #c8e7d4;border-right:4px solid #0b9664;border-radius:15px;padding:14px;background:linear-gradient(110deg,#f3fbf6,#eaf7ef);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .cardnum b{font-size:clamp(17px,4vw,22px);direction:ltr;letter-spacing:1px}
-    .fee-title{position:relative;overflow:hidden;font-size:clamp(20px,5vw,27px);font-weight:800;text-align:center;color:#fff;background:linear-gradient(125deg,#064b35 0%,#08764f 48%,#0b9a67 100%);border:1px solid #07583d;border-radius:18px;padding:20px 14px;margin:18px auto 22px;max-width:590px;box-shadow:0 12px 28px #07583d35;text-shadow:0 1px 2px #003d2a55}.fee-title:before{content:"✦";position:absolute;left:18px;top:3px;font-size:42px;color:#ffffff22}.fee-title:after{content:"مبلغ قابل پرداخت";display:block;font-size:12px;font-weight:500;opacity:.88;margin-top:3px;text-shadow:none}
-    .card-owner{font-size:13px;color:#49675a;margin-top:5px;font-weight:600}
-    .btn{border:0;border-radius:12px;padding:10px 16px;font:600 14px Vazirmatn;cursor:pointer;background:var(--green);color:white}.btn.secondary{background:#e8f5ed;color:#086044}.section-title{font-size:18px;font-weight:800;color:#07583d;margin:0 0 4px;padding-right:11px;border-right:4px solid #0b9664}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label,.legend{font-size:14px;font-weight:600}.required{color:#d34d4d}
-    input[type=text],input[type=tel],textarea{width:100%;border:1px solid #dce9e1;border-radius:12px;padding:12px 13px;font:14px Vazirmatn;color:var(--ink);background:#fcfefc;outline:none;transition:.2s}
-    input:focus,textarea:focus{border-color:#45a77c;box-shadow:0 0 0 3px #0b966414}textarea{min-height:110px;resize:vertical}
-    .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;font-size:13px;cursor:pointer;background:#fbfefc}.check input{accent-color:var(--green);width:17px;height:17px}
-    .messenger-icon{width:27px;height:27px;object-fit:contain;display:inline-block;flex:0 0 27px;border-radius:6px;vertical-align:middle}
-    .receipt-field{padding:17px;border:1px solid #cfe7d8;border-right:4px solid #0b9664;border-radius:16px;background:linear-gradient(145deg,#f7fcf8,#edf8f1)}
-    .receipt-heading{font-size:17px;font-weight:800;color:#07583d;display:block;margin-bottom:7px}
-    .receipt-help{background:#fff8e9;border:1px solid #f1d28d;border-right:4px solid #e4a323;color:#684b10;border-radius:12px;padding:13px 15px;margin:5px 0 12px;font-size:14px;font-weight:600;line-height:2}
-    .receipt-field textarea{min-height:180px;background:#fff;border-color:#cfe3d6;line-height:2}
-    .field-note{color:var(--muted);font-size:12px;line-height:1.9}
-    .success-mark{font-size:24px;font-weight:800;margin-left:6px;color:#12834c}
-    .home-btn{display:block;width:100%;text-align:center;text-decoration:none;margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#e8f5ed;color:#086044;font-weight:800;border:1px solid #ccebd8}
-    .contact{box-shadow:0 10px 35px #174b3020}
-    .notice{background:#f0f8f3;border:1px solid #dceee2;padding:14px 16px;border-radius:14px;font-size:13px;color:#49675a}
-    .submit{width:100%;padding:15px;font-size:16px;font-weight:800;margin-top:18px;background:linear-gradient(120deg,#07583d,#0b9664);box-shadow:0 8px 18px #08764f35}.submit:active{transform:translateY(1px)}.submit:disabled{opacity:.6;cursor:wait}
-    .status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:14px}.status.progress{display:block;background:#eef6ff;color:#24527a}.status.ok{display:block;background:#e8f7ed;color:#12643f}.status.err{display:block;background:#fff0ef;color:#a33028}
-    .contact h2{font-size:18px;margin:0 0 8px}.contact p{margin:0 0 14px;color:#64786e;font-size:13px}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.link{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;background:#fcfefc}.link span{font-size:20px}.phone{margin-top:13px;text-align:center;color:#527164;font-size:13px}.phone a{color:var(--green);font-weight:700;text-decoration:none;direction:ltr;display:inline-block}
-    footer{text-align:center;color:#91a198;font-size:12px;margin-top:20px}
-    @media(max-width:560px){.wrap{width:min(100% - 20px,760px);margin:18px auto 34px}.grid{grid-template-columns:1fr;gap:12px}.checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.links{grid-template-columns:1fr}.card{border-radius:18px;padding:16px}.receipt-field{padding:12px}.receipt-help{font-size:13px;padding:11px 12px}.receipt-field textarea{min-height:165px}}
+  <meta name="theme-color" content="#08764f">
+  <title>پرداخت و ارسال رسید | پیام‌گیر طلوع</title>
+  <style>
+    :root{
+      --green:#08764f;
+      --green2:#0b9a67;
+      --ink:#17352b;
+      --muted:#5f776d;
+      --line:#dceee3;
+      --bg:#f5fbf7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#e6f6ec 0,#f6fbf8 320px,#f6fbf8 100%);
+      font-family:Tahoma,"Vazirmatn",system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      line-height:1.8;
+    }
+    .wrap{
+      width:min(740px,calc(100% - 28px));
+      margin:28px auto 52px;
+    }
+    .hero{
+      text-align:center;
+      margin-bottom:22px;
+    }
+    .mark{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#0b9a67,#06573c);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:25px;
+      margin:0 auto 10px;
+      box-shadow:0 10px 22px rgba(8,118,79,.22);
+    }
+    h1{
+      font-size:clamp(22px,4.8vw,30px);
+      margin:0 0 6px;
+      font-weight:800;
+    }
+    .hero p{
+      margin:0 auto;
+      color:var(--muted);
+      font-size:14px;
+      max-width:560px;
+    }
+    .fee-title{
+      position:relative;
+      overflow:hidden;
+      font-size:clamp(19px,4.6vw,26px);
+      font-weight:800;
+      text-align:center;
+      color:#fff;
+      background:linear-gradient(125deg,#054a34 0%,#08764f 50%,#0b9a67 100%);
+      border-radius:18px;
+      padding:18px 14px;
+      margin:18px auto 0;
+      max-width:580px;
+      box-shadow:0 12px 26px rgba(7,88,61,.24);
+    }
+    .fee-title::after{
+      content:"مبلغ قابل پرداخت";
+      display:block;
+      font-size:12px;
+      font-weight:500;
+      opacity:.9;
+      margin-top:2px;
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:clamp(18px,4vw,28px);
+      box-shadow:0 10px 28px rgba(23,75,48,.07);
+      margin-bottom:18px;
+    }
+    .section-title{
+      font-size:18px;
+      font-weight:800;
+      color:#07583d;
+      margin:0 0 12px;
+      padding-right:11px;
+      border-right:4px solid var(--green2);
+    }
+    .cardnum{
+      border:1px solid #bfe3cd;
+      border-right:5px solid var(--green2);
+      border-radius:16px;
+      padding:16px;
+      background:linear-gradient(110deg,#f2fbf5,#e5f6ec);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .cardnum-label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:2px;
+    }
+    .cardnum b{
+      display:block;
+      font-size:clamp(18px,4.2vw,24px);
+      direction:ltr;
+      letter-spacing:1.2px;
+      color:#064d36;
+    }
+    .card-owner{
+      font-size:13.5px;
+      color:#2d5747;
+      margin-top:5px;
+      font-weight:700;
+    }
+    .copy-btn{
+      border:0;
+      border-radius:14px;
+      padding:13px 20px;
+      font:800 15px Tahoma,"Vazirmatn",sans-serif;
+      cursor:pointer;
+      background:linear-gradient(135deg,#07583d,#0ca66f);
+      color:#fff;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      box-shadow:0 8px 18px rgba(8,118,79,.28);
+      transition:transform .12s ease,box-shadow .15s ease,background .15s ease;
+    }
+    .copy-btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 22px rgba(8,118,79,.36);
+    }
+    .copy-btn:active{
+      transform:translateY(1px);
+    }
+    .copy-btn.copied{
+      background:linear-gradient(135deg,#0f7a48,#199d5e);
+    }
+    .copy-icon{
+      font-size:19px;
+      line-height:1;
+    }
+    .receipt-box{
+      background:#fff8e8;
+      border:1px solid #f0cf86;
+      border-right:5px solid #df9b18;
+      border-radius:16px;
+      padding:16px 18px;
+      color:#593e09;
+      font-size:14.5px;
+      font-weight:700;
+    }
+    .receipt-box p{
+      margin:0 0 10px;
+    }
+    .receipt-box p:last-child{
+      margin-bottom:0;
+    }
+    .install-link{
+      display:inline-block;
+      margin-top:6px;
+      padding:9px 14px;
+      border-radius:11px;
+      background:#fff;
+      border:1px solid #e6be67;
+      color:#07583d;
+      text-decoration:none;
+      font-weight:800;
+      word-break:break-all;
+    }
+    .install-link:hover{
+      background:#f3fbf6;
+    }
+    .notice{
+      background:#eff8f2;
+      border:1px solid #d5ecdd;
+      padding:13px 16px;
+      border-radius:14px;
+      font-size:13.5px;
+      color:#3d5d50;
+      margin-top:14px;
+    }
+    .contact p{
+      margin:0 0 12px;
+      color:#587066;
+      font-size:13.5px;
+    }
+    .links{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .link{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      text-decoration:none;
+      color:var(--ink);
+      font-size:13.5px;
+      font-weight:700;
+      background:#fcfefc;
+    }
+    .link:hover{
+      border-color:#8fd0ab;
+      background:#f4fbf7;
+    }
+    .link span{
+      font-size:20px;
+    }
+    .phone{
+      margin-top:14px;
+      text-align:center;
+      color:#4b6a5d;
+      font-size:13.5px;
+      font-weight:600;
+    }
+    .phone a{
+      color:var(--green);
+      font-weight:800;
+      text-decoration:none;
+      direction:ltr;
+      display:inline-block;
+    }
+    .home-btn{
+      display:block;
+      width:100%;
+      text-align:center;
+      text-decoration:none;
+      margin:0 0 16px;
+      padding:12px 16px;
+      border-radius:13px;
+      background:#e7f5ec;
+      color:#086044;
+      font-weight:800;
+      border:1px solid #c7ead4;
+    }
+    footer{
+      text-align:center;
+      color:#85978e;
+      font-size:12px;
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 20px,740px);margin:18px auto 34px}
+      .links{grid-template-columns:1fr}
+      .copy-btn{width:100%;justify-content:center}
+      .card{border-radius:18px;padding:16px}
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <div class="mark">✦</div>
-      <h1>ثبت اطلاعات و پرداخت</h1>
-      <p>پس از واریز، فرم زیر را پر کنید و حتماً دکمه «ارسال فرم و اطلاعات» را انتخاب کنید.</p>
+      <h1>پرداخت و ارسال رسید</h1>
+      <p>پس از واریز وجه، رسید واریزی را حتماً در تلگرام یا ایتا برای ما ارسال کنید.</p>
       <div class="fee-title">هزینه ثبت‌نام خودرو: ۲۰۰ هزار تومان</div>
     </header>
 
     <section class="card">
+      <h2 class="section-title">اطلاعات کارت و ارسال رسید</h2>
       <div class="cardnum">
         <div>
-          <div style="font-size:12px;color:#71847c">شماره کارت</div>
+          <div class="cardnum-label">شماره کارت</div>
           <b id="cardNumber">5029-0810-9225-6441</b>
           <div class="card-owner">به نام سید محمدرضا طلوع مقدم سبزوار</div>
         </div>
-        <button class="btn secondary" type="button" id="copyCard"><span aria-hidden="true">📋</span> کپی شماره کارت</button>
+        <button class="copy-btn" type="button" id="copyCard">
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+          <span id="copyText">کپی شماره کارت</span>
+        </button>
       </div>
-      <div class="notice" style="margin-top:14px">❌ در صورتی که واریز انجام‌گرفته باشد، برای هماهنگی با شما تماس می‌گیریم.</div>
+
+      <div class="receipt-box" style="margin-top:14px">
+        <p>📌 رسید واریزی را حتماً حتماً در <strong>تلگرام</strong> یا <strong>ایتا</strong> بفرستید؛ تنها راه ارتباطی با ما همین تلگرام و ایتاست.</p>
+        <p>اگر تلگرام یا ایتا ندارید، از لینک زیر اقدام به نصب کنید:</p>
+        <a class="install-link" href="https://cafenet55.github.io/install.html" target="_blank" rel="noopener noreferrer">https://cafenet55.github.io/install.html</a>
+      </div>
+
+      <div class="notice">✅ پس از ارسال رسید در تلگرام یا ایتا و تأیید واریز، هماهنگی‌های لازم انجام می‌شود.</div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">فرم ثبت اطلاعات</h2>
-      <p class="hint">لطفاً اطلاعات را با دقت وارد کنید. موارد ستاره‌دار الزامی هستند.</p>
-      <form id="requestForm">
-        <div class="grid">
-          <div class="field full">
-            <label for="fullName">نام و نام خانوادگی <span class="required">*</span></label>
-            <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="140" placeholder="نام و نام خانوادگی">
-          </div>
-          <div class="field">
-            <label for="mobile">شماره موبایل <span class="required">*</span></label>
-            <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xxxxxxxxx" maxlength="15">
-          </div>
-          <div class="field">
-            <label for="alternate">شماره موبایل دیگر و یا تلفن ثابت اگر دارید</label>
-            <input id="alternate" name="alternate" type="tel" inputmode="tel" placeholder="اختیاری" maxlength="20">
-          </div>
-          <div class="field full">
-            <div class="legend">از کدام پیام‌رسان‌ها استفاده می‌کنید؟ <span style="color:#91a198;font-weight:400">(امکان انتخاب چند مورد)</span></div>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="messengers" value="تلگرام"><img class="messenger-icon" src="https://cafenet55.github.io/images/Telegram_Logo.png" alt="تلگرام" loading="lazy" decoding="async"> تلگرام</label>
-              <label class="check"><input type="checkbox" name="messengers" value="ایتا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا" loading="lazy" decoding="async"> ایتا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="روبیکا"><img class="messenger-icon" src="https://cafenet55.github.io/images/Rubika_Logo.png" alt="روبیکا" loading="lazy" decoding="async"> روبیکا</label>
-              <label class="check"><input type="checkbox" name="messengers" value="سروش پلاس"><img class="messenger-icon" src="https://cafenet55.github.io/images/Soroush_Logo.png" alt="سروش پلاس" loading="lazy" decoding="async"> سروش پلاس</label>
-              <label class="check"><input type="checkbox" name="messengers" value="بله"><img class="messenger-icon" src="https://cafenet55.github.io/images/Bale_Logo.png" alt="بله" loading="lazy" decoding="async"> بله</label>
-              <label class="check"><input type="checkbox" name="messengers" value="شاد"><img class="messenger-icon" src="https://cafenet55.github.io/images/Shad_Logo.png" alt="شاد" loading="lazy" decoding="async"> شاد</label>
-              <label class="check"><input type="checkbox" name="messengers" value="واتساپ"><img class="messenger-icon" src="https://cafenet55.github.io/images/WhatsApp_Logo.png" alt="واتساپ" loading="lazy" decoding="async"> واتساپ</label>
-            </div>
-          </div>
-          <div class="field full receipt-field">
-            <label for="receiptText" class="receipt-heading">مشخصات واریزکننده <span class="required">*</span></label>
-            <div class="receipt-help">
-              💳 لطفاً هر مورد از اطلاعات پرداخت را که در اختیار دارید، شامل شماره کارت، نام واریزکننده، روز و تاریخ واریز، ساعت واریز، شماره پیگیری واریز، و یا متن رسید واریز، در کادر زیر وارد کنید.
-            </div>
-            <textarea id="receiptText" name="receiptText" maxlength="2000" required placeholder="مشخصات و اطلاعات واریز را اینجا بنویسید..."></textarea>
-            <small class="field-note">لطفاً اطلاعات را تا حد امکان دقیق وارد کنید تا پرداخت شما سریع‌تر بررسی شود.</small>
-          </div>
-        </div>
-        <button class="btn submit" id="submitBtn" type="submit">ارسال فرم و اطلاعات</button>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </form>
-    </section>
-
-        <section class="card contact">
-      <h2>ارتباط با ما</h2>
-      <p>پس از اینکه فرم را پر کردید، ما با شما تماس می‌گیریم. با این حال از طریق موارد زیر نیز پاسخگوی شما هستیم.</p>
-      <p><strong>ارتباط با ما فقط از طریق تلگرام و ایتا</strong></p>
+    <section class="card contact">
+      <h2 class="section-title">ارتباط با ما (فقط تلگرام و ایتا)</h2>
+      <p>تنها راه ارتباطی با ما تلگرام و ایتاست؛ رسید واریزی را از طریق یکی از گزینه‌های زیر ارسال کنید:</p>
       <div class="links">
         <a class="link" href="https://t.me/PayamGir55" target="_blank" rel="noopener noreferrer"><span>✈️</span> ارتباط در تلگرام</a>
         <a class="link" href="https://t.me/PayamGir55bot" target="_blank" rel="noopener noreferrer"><span>🤖</span> بات پیام‌گیر طلوع</a>
         <a class="link" href="https://eitaa.com/PayamGir55" target="_blank" rel="noopener noreferrer"><span>💬</span> ارتباط در ایتا</a>
+        <a class="link" href="https://cafenet55.github.io/install.html" target="_blank" rel="noopener noreferrer"><span>📥</span> نصب تلگرام و ایتا</a>
       </div>
-      <div class="phone">☎️ <a href="tel:09394451455">09394451455</a>　 |　 🆔 @PayamGir55</div>
+      <div class="phone">☎️ <a href="tel:09394451455">09394451455</a> | 🆔 @PayamGir55</div>
     </section>
 
-    <a id="homeBtn" class="home-btn" href="https://cafenet55.github.io/">↩ بازگشت به صفحه اصلی سایت</a>
+    <a class="home-btn" href="https://cafenet55.github.io/">↩ بازگشت به صفحه اصلی سایت</a>
     <footer>تمامی اطلاعات ارسالی صرفاً برای پیگیری درخواست شما استفاده می‌شود.</footer>
   </main>
 
   <script>
-    // پس از Deploy کردن Worker، آدرس آن را در این خط قرار دهید.
-    const WORKER_URL = "https://payment.payamgir55.workers.dev";
-    const form = document.getElementById("requestForm");
-    const statusBox = document.getElementById("status");
-    const submitBtn = document.getElementById("submitBtn");
+    const copyBtn = document.getElementById("copyCard");
+    const copyText = document.getElementById("copyText");
+    const cardNumber = "5029081092256441";
+    let resetTimer = null;
 
-    document.getElementById("copyCard").addEventListener("click", async () => {
-      const number = "5029081092256441";
-      const btn = document.getElementById("copyCard");
+    copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(number);
-        btn.textContent = "کپی شد ✓";
+        await navigator.clipboard.writeText(cardNumber);
       } catch {
         const temp = document.createElement("textarea");
-        temp.value = number; document.body.appendChild(temp); temp.select();
-        document.execCommand("copy"); temp.remove(); btn.textContent = "کپی شد ✓";
+        temp.value = cardNumber;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
       }
-      setTimeout(() => btn.textContent = "کپی شماره کارت", 1800);
-    });
-
-    function toIranInternationalPhone(value) {
-      const digits = String(value || "").replace(/[^0-9+]/g, "");
-      if (digits.startsWith("+98")) return digits;
-      if (digits.startsWith("0098")) return "+98" + digits.slice(4);
-      if (digits.startsWith("98")) return "+98" + digits.slice(2);
-      if (digits.startsWith("0")) return "+98" + digits.slice(1);
-      return digits;
-    }
-
-    function sendFormWithProgress(data) {
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", WORKER_URL, true);
-        xhr.timeout = 90000;
-        xhr.upload.onprogress = (event) => {
-          if (event.lengthComputable) {
-            const percent = Math.round((event.loaded / event.total) * 100);
-            statusBox.className = "status progress";
-            statusBox.textContent = `در حال ارسال اطلاعات... ${percent}٪`;
-          } else {
-            statusBox.className = "status progress";
-            statusBox.textContent = "در حال ارسال اطلاعات...";
-          }
-        };
-        xhr.onload = () => {
-          let result = {};
-          try { result = JSON.parse(xhr.responseText || "{}"); } catch {}
-          if (xhr.status >= 200 && xhr.status < 300 && result.ok) resolve(result);
-          else reject(new Error(result.error || "ارسال انجام نشد. لطفاً دوباره تلاش کنید."));
-        };
-        xhr.onerror = () => reject(new Error("ارتباط اینترنت قطع شد یا سرور پاسخ نداد. دوباره تلاش کنید."));
-        xhr.ontimeout = () => reject(new Error("ارسال بیش از حد طول کشید. لطفاً اینترنت را بررسی و دوباره تلاش کنید."));
-        xhr.onabort = () => reject(new Error("ارسال لغو شد."));
-        xhr.send(data);
-      });
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      statusBox.className = "status"; statusBox.textContent = "";
-      if (WORKER_URL.includes("YOUR-WORKER")) {
-        statusBox.className = "status err";
-        statusBox.textContent = "اتصال سرور هنوز تنظیم نشده است.";
-        return;
-      }
-      const receiptText = document.getElementById("receiptText").value.trim();
-      if (!receiptText) {
-        statusBox.className = "status err";
-        statusBox.textContent = "لطفاً مشخصات و اطلاعات واریز را در کادر مربوطه وارد کنید.";
-        return;
-      }
-      const mobile = document.getElementById("mobile").value.trim();
-      if (!/^(09\d{9}|\+989\d{9}|00989\d{9})$/.test(mobile.replaceAll(" ", ""))) {
-        statusBox.className = "status err";
-        statusBox.textContent = "شماره موبایل را به‌صورت معتبر وارد کنید.";
-        return;
-      }
-      submitBtn.disabled = true;
-      submitBtn.textContent = "در حال آماده‌سازی...";
-      try {
-        const data = new FormData(form);
-        data.set("mobile", toIranInternationalPhone(mobile));
-        const alternateInput = document.getElementById("alternate").value.trim();
-        if (alternateInput) data.set("alternate", toIranInternationalPhone(alternateInput));
-        submitBtn.textContent = "در حال ارسال...";
-        statusBox.className = "status progress";
-        statusBox.textContent = "در حال اتصال به سرور...";
-        await sendFormWithProgress(data);
-        statusBox.className = "status ok";
-        statusBox.innerHTML = '<span class="success-mark" aria-hidden="true">✓</span> اطلاعات شما با موفقیت ارسال شد. از همراهی شما سپاسگزاریم.';
-        form.reset();
-      } catch (error) {
-        statusBox.className = "status err";
-        statusBox.textContent = error.message || "خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "ارسال فرم و اطلاعات";
-      }
+      copyBtn.classList.add("copied");
+      copyText.textContent = "کپی شد ✓";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyText.textContent = "کپی شماره کارت";
+      }, 1800);
     });
   </script>
 </body>
