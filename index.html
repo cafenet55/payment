@@ -29,10 +29,186 @@
     .home-btn{display:inline-block;text-align:center;text-decoration:none;padding:8px 16px;border-radius:10px;background:#e8f5ed;color:#086044;font-size:13px;font-weight:700;border:1px solid #ccebd8}
     .submit{width:100%;padding:15px;font-size:16px;font-weight:800;margin-top:18px;background:linear-gradient(120deg,#07583d,#0b9664);box-shadow:0 8px 18px #08764f35}.submit:active{transform:translateY(1px)}.submit:disabled{opacity:.6;cursor:wait}
     .status{display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:14px}.status.progress{display:block;background:#eef6ff;color:#24527a}.status.ok{display:block;background:#e8f7ed;color:#12643f}.status.err{display:block;background:#fff0ef;color:#a33028}
-    @media(max-width:560px){.wrap{width:min(100% - 20px,760px);margin:18px auto 34px}.grid{grid-template-columns:1fr;gap:12px}.checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{border-radius:18px;padding:16px}.receipt-field{padding:12px}.receipt-help{font-size:13px;padding:11px 12px}.receipt-field textarea{min-height:165px}}
+
+    /* استایل ارتقایافته‌ی پنجره بازشو (مودال) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 34, 26, 0.65);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-box {
+      position: relative;
+      background: #fff;
+      width: min(510px, 100%);
+      border-radius: 24px;
+      border: 1px solid #e0ece5;
+      border-top: 6px solid #e0911b;
+      padding: 28px 22px 22px;
+      box-shadow: 0 24px 60px rgba(7, 28, 20, 0.3);
+      text-align: center;
+      animation: modalPop 0.3s ease-out;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.94) translateY(8px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #e1eee7;
+      background: #f4faf6;
+      color: #29463b;
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .modal-close:hover {
+      background: #ffe9e8;
+      border-color: #f3c6c3;
+      color: #b42318;
+    }
+    .modal-icon-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff4df;
+      border: 2px solid #f5cf86;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #17352b;
+      margin: 0 0 14px;
+    }
+    .notice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+    .notice-item {
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+      line-height: 1.9;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .notice-item .ni-icon {
+      font-size: 17px;
+      line-height: 1.7;
+      flex-shrink: 0;
+    }
+    .notice-item.ok {
+      background: #edf9f2;
+      border: 1px solid #bee5cd;
+      border-right: 4px solid #0b9664;
+      color: #0e4a33;
+    }
+    .notice-item.danger {
+      background: #fef1f0;
+      border: 1px solid #f4c8c4;
+      border-right: 4px solid #d93829;
+      color: #7d1e15;
+    }
+    .notice-item.warn {
+      background: #fff9eb;
+      border: 1px solid #f3d695;
+      color: #6b490c;
+      font-size: 13.5px;
+      font-weight: 600;
+      justify-content: center;
+      text-align: center;
+    }
+    .modal-btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #07583d, #0b9664);
+      color: #fff;
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      box-shadow: 0 8px 18px #08764f35;
+      transition: 0.2s;
+    }
+    .modal-btn:hover {
+      filter: brightness(1.05);
+    }
+    .modal-btn:active {
+      transform: translateY(1px);
+    }
+
+    @media(max-width:560px){
+      .wrap{width:min(100% - 20px,760px);margin:18px auto 34px}
+      .grid{grid-template-columns:1fr;gap:12px}
+      .checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .card{border-radius:18px;padding:16px}
+      .receipt-field{padding:12px}
+      .receipt-help{font-size:13px;padding:11px 12px}
+      .receipt-field textarea{min-height:165px}
+      .modal-box{padding:24px 16px 18px}
+      .modal-title{font-size:17px}
+      .notice-item{font-size:13px;padding:11px 12px}
+    }
   </style>
 </head>
 <body>
+
+  <!-- پنجره هشدار ابتدایی (مودال) -->
+  <div id="noticeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseX" aria-label="بستن">×</button>
+      <div class="modal-icon-wrap">⚠️</div>
+      <h3 id="modalTitle" class="modal-title">توجه مهم قبل از تکمیل فرم</h3>
+
+      <div class="notice-stack">
+        <div class="notice-item ok">
+          <span class="ni-icon">✅</span>
+          <div>در صورتی که <strong>پرداخت را انجام داده باشید</strong> و این فرم را تکمیل کنید، ما با شما تماس خواهیم گرفت.</div>
+        </div>
+        <div class="notice-item danger">
+          <span class="ni-icon">⛔</span>
+          <div>در صورتی که پرداختی از سمت شما صورت نگرفته باشد، <strong>هیچ‌گونه تماسی با شما برقرار نخواهد شد.</strong></div>
+        </div>
+        <div class="notice-item warn">
+          💳 اگر هنوز پرداخت انجام نداده‌اید، لطفاً ابتدا پرداخت ثبت‌نام را تکمیل کنید و سپس فرم تماس را پر نمایید.
+        </div>
+      </div>
+
+      <button type="button" class="modal-btn" id="modalCloseBtn">متوجه شدم، ادامه و تکمیل فرم</button>
+    </div>
+  </div>
+
   <main class="wrap">
     <section class="card">
       <h2 class="section-title">فرم ثبت تماس</h2>
@@ -82,6 +258,18 @@
   </main>
 
   <script>
+    // مدیریت بستن پنجره هشدار
+    const noticeModal = document.getElementById("noticeModal");
+    const modalCloseX = document.getElementById("modalCloseX");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function closeNoticeModal() {
+      noticeModal.classList.add("hidden");
+    }
+
+    modalCloseX.addEventListener("click", closeNoticeModal);
+    modalCloseBtn.addEventListener("click", closeNoticeModal);
+
     // پس از Deploy کردن Worker، آدرس آن را در این خط قرار دهید.
     const WORKER_URL = "https://payment.payamgir55.workers.dev";
     const form = document.getElementById("requestForm");
